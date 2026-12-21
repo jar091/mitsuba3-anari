@@ -74,18 +74,15 @@ def test_triangle():
     assert bounds[0] <= -1.0 and bounds[3] >= 1.0
 
     renderer = device.newRenderer("default")
-    # Note: integer parameters are not set here — pynari@a860d0b built against
-    # pybind11 2.13 (needed for Python 3.13) mis-dispatches int values to its
-    # float overload (see PYNARI.md). The device default (16 spp) is used; the
-    # INT32 path is covered by the native C++ render tests.
+    # The device default (16 spp) is used; the INT32 path is covered by the
+    # native C++ render tests.
     renderer.setParameter(
         "background", anari.FLOAT32_VEC4, (0.0, 0.0, 0.2, 1.0)
     )
     renderer.commitParameters()
 
     frame = device.newFrame()
-    # Tuple, not list: pynari's set_uint2 takes a tuple, and only the exact
-    # match avoids the pybind11-2.13 float-overload mis-dispatch (PYNARI.md).
+    # Tuple, not list: pynari's set_uint2 takes a tuple.
     frame.setParameter("size", anari.uint2, (WIDTH, HEIGHT))
     frame.setParameter(
         "channel.color", anari.DATA_TYPE, anari.UFIXED8_RGBA_SRGB

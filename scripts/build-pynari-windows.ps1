@@ -25,7 +25,7 @@ param(
 # Failures are detected explicitly via $LASTEXITCODE after every step.
 $ErrorActionPreference = 'Continue'
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$pynariCommit = 'a860d0b68d08096f552d158265a90d040bd4498d'
+$pynariCommit = '32d0f358f285d65f6716f41d5f826fed71623d48'
 $pynariSrc = Join-Path $repoRoot "$BuildDir\_deps\pynari-src"
 $pynariBuild = Join-Path $repoRoot "$BuildDir\_deps\pynari-build"
 $anariDir = Join-Path $repoRoot "$BuildDir\_deps\anari-sdk-install\lib\cmake"
@@ -45,16 +45,6 @@ git -C $pynariSrc checkout $pynariCommit
 if ($LASTEXITCODE -ne 0) { exit 1 }
 git -C $pynariSrc submodule update --init --recursive
 if ($LASTEXITCODE -ne 0) { exit 1 }
-
-# Apply the documented upstream fix (see PYNARI.md): pybind11 >= 2.13 routes
-# python ints through pynari's float overloads; the patch makes those honor
-# the declared integer parameter types. Idempotent via --reverse --check.
-$patch = Join-Path $repoRoot 'patches\pynari-pybind213-int-dispatch.patch'
-git -C $pynariSrc apply --reverse --check $patch 2>$null
-if ($LASTEXITCODE -ne 0) {
-  git -C $pynariSrc apply $patch
-  if ($LASTEXITCODE -ne 0) { Write-Host "ERROR: failed to apply pynari patch"; exit 1 }
-}
 
 & $Python -m pip install --quiet pybind11 numpy pytest
 if ($LASTEXITCODE -ne 0) { exit 1 }

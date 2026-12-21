@@ -9,8 +9,6 @@
 #   the build uses PYNARI_USE_INSTALLED_PYBIND=ON with a pip-installed
 #   pybind11 (from the project's .venv — nothing is installed into the user
 #   or system site-packages).
-# - Applies the documented upstream fix (see PYNARI.md):
-#   patches/pynari-pybind213-int-dispatch.patch.
 #
 # Usage: scripts/build-pynari-linux.sh [build-dir] [python]
 #   build-dir: project build dir holding the provisioned SDK
@@ -23,7 +21,7 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "$0")/.." && pwd)"
 build_dir="${1:-build/linux-gcc-release}"
-pynari_commit='a860d0b68d08096f552d158265a90d040bd4498d'
+pynari_commit='32d0f358f285d65f6716f41d5f826fed71623d48'
 pynari_src="$repo_root/$build_dir/_deps/pynari-src"
 pynari_build="$repo_root/$build_dir/_deps/pynari-build"
 # lib vs lib64: the SDK is installed by its own CMake run through
@@ -51,12 +49,6 @@ if [ ! -f "$pynari_src/CMakeLists.txt" ]; then
 fi
 git -C "$pynari_src" checkout "$pynari_commit"
 git -C "$pynari_src" submodule update --init --recursive
-
-# Idempotent patch application via --reverse --check (as on Windows/macOS).
-patch="$repo_root/patches/pynari-pybind213-int-dispatch.patch"
-if ! git -C "$pynari_src" apply --reverse --check "$patch" 2>/dev/null; then
-  git -C "$pynari_src" apply "$patch"
-fi
 
 "$python" -m pip install --quiet 'pybind11<3' numpy pytest
 pybind_dir="$("$python" -m pybind11 --cmakedir)"

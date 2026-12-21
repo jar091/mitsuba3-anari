@@ -11,7 +11,7 @@ commit was re-checked in the fork on **2026-10-08**.
 |------------|------------------|--------|------|
 | ANARI-SDK | `v0.16.0` (`7534bd263d6ff97764eda93d0e1bd6bd2f108c32`) | https://github.com/KhronosGroup/ANARI-SDK | ANARI frontend, `helium` device foundation, tools (`anariInfo`, `anariCat`, render tests), debug layer |
 | Mitsuba 3 | `v3.9.1` (`478e193a183c21723f4a8251afc3ad29a8da4c5e`) | git submodule `ext/mitsuba3` → https://github.com/jar091/mitsuba3, branch `master` (fork of [mitsuba-renderer/mitsuba3](https://github.com/mitsuba-renderer/mitsuba3)) | Rendering backend |
-| PyNARI | branch `devel`, commit `a860d0b68d08096f552d158265a90d040bd4498d` | https://github.com/jar091/pynari | Python-facing ANARI client used for examples/tests (not a build dependency of the device) |
+| PyNARI | branch `mjar/devel`, commit `32d0f358f285d65f6716f41d5f826fed71623d48` | https://github.com/jar091/pynari | Python-facing ANARI client used for examples/tests (not a build dependency of the device) |
 | ANARI spec | 1.1 | https://registry.khronos.org/ANARI/ | Target specification |
 
 Reference-only repositories (never linked, never fetched by the build):

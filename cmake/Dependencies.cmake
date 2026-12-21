@@ -25,7 +25,7 @@ set(MITSUBA_ANARI_MITSUBA_SOURCE_DIR "${PROJECT_SOURCE_DIR}/ext/mitsuba3"
     CACHE PATH "Mitsuba source tree the rendering backend is built from")
 
 # PyNARI is a test/example client, never a build dependency of the device.
-set(MITSUBA_ANARI_PYNARI_COMMIT "a860d0b68d08096f552d158265a90d040bd4498d")
+set(MITSUBA_ANARI_PYNARI_COMMIT "32d0f358f285d65f6716f41d5f826fed71623d48")
 set(MITSUBA_ANARI_PYNARI_URL "https://github.com/jar091/pynari")
 
 # Which configurations of dependencies to build for multi-config generators.

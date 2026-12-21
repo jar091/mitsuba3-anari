@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # mitsuba-anari PyNARI example: read back the depth channel.
-# Note: reading 'channel.depth' through pynari requires the patched pynari
-# build shipped with this project (see PYNARI.md) — upstream pynari@a860d0b
+# Note: reading 'channel.depth' through pynari requires the pynari
+# fork pinned by this project (see PYNARI.md) — upstream pynari@a860d0b
 # only reads 'channel.color'.
 # SPDX-License-Identifier: Apache-2.0
 

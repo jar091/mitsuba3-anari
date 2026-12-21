@@ -1,7 +1,7 @@
 # PyNARI Integration
 
-PyNARI (https://github.com/jar091/pynari, branch `devel`, pinned commit
-`a860d0b68d08096f552d158265a90d040bd4498d`) is a first-class client of this
+PyNARI (https://github.com/jar091/pynari, branch `mjar/devel`, pinned commit
+`32d0f358f285d65f6716f41d5f826fed71623d48`) is a first-class client of this
 device. Target usage:
 
 ```python
@@ -56,7 +56,7 @@ device = anari.newDevice("mitsuba")
 
    ```bash
    git clone https://github.com/jar091/pynari
-   cd pynari && git checkout a860d0b68d08096f552d158265a90d040bd4498d
+   cd pynari && git checkout 32d0f358f285d65f6716f41d5f826fed71623d48
    cmake -B build -Danari_DIR=<sdk-prefix>/lib/cmake/anari
    cmake --build build
    ```
@@ -82,7 +82,7 @@ device = anari.newDevice("mitsuba")
 ### macOS (validated on Apple Silicon)
 
 Steps 1–3 are automated by `scripts/build-pynari-macos.sh`: it clones the
-pinned commit, applies the documented patch, and builds against this
+pinned commit and builds it against this
 project's provisioned SDK and the project venv (`.venv`, created with a
 Homebrew `python3.13` if missing — nothing is installed into user or system
 site-packages). Then:
@@ -109,29 +109,14 @@ rpath; `DYLD_LIBRARY_PATH` is only needed for the `dlopen` of
   loops, simple render) will be wired in as an additional smoke gate using
   `ANARI_LIBRARY=mitsuba`.
 
-## Policy and the one applied patch
+## Changes to PyNARI
 
-PyNARI is not modified except where an upstream bug blocks correct use; such
-fixes are isolated, documented, kept compatible with the ANARI C API, and
-prepared for upstreaming.
+PyNARI is used as it is in the fork; this project applies no patches to it.
+The fork contains two things this project needs and upstream
+`ingowald/pynari` @ `a860d0b6` does not have:
 
-**Applied patch:** `patches/pynari-pybind213-int-dispatch.patch`
-(auto-applied by `scripts/build-pynari-windows.ps1` /
-`scripts/build-pynari-macos.sh`).
-
-- Why: Python 3.13 requires pybind11 ≥ 2.13 (the vendored 2.12.0.dev1 does
-  not support it). pybind11 2.13's overload resolution routes Python ints and
-  int-tuples into pynari's `set_float*` overloads, which reject integer
-  declared types (`RuntimeError: ... unsupported type ANARI_INT32` /
-  `ANARI_UINT32_VEC2` — e.g. `pixelSamples` and `size` from pynari's own
-  samples).
-- Fix: the `set_float*` setters honor explicitly declared integer parameter
-  types by converting the values (INT32/UINT32/UINT64/DATA_TYPE and
-  UINT32_VEC2/3/4). No behavior change for correctly-dispatched calls; the
-  ANARI C API contract is untouched.
-- The same patch also adds `frame.get("channel.depth")` (returns a
-  `(height, width)` float32 numpy array) — upstream `Frame::get` only reads
-  `channel.color`; the README documents depth reads that the code does not
-  implement. Used by `examples/pynari/06_depth.py`.
-- Upstream: the patch applies cleanly onto `devel` @ `a860d0b6` and is
-  written to be submitted as a PR to `ingowald/pynari`.
+- Integer parameters with pybind11 >= 2.13 (required for Python 3.13): the
+  integer overloads of `setParameter` are registered before the float ones, so
+  Python ints and int tuples (`pixelSamples`, `size`) reach the right setter.
+- `frame.get("channel.depth")` returns a `(height, width)` float32 numpy
+  array. Used by `examples/pynari/06_depth.py`.

@@ -110,8 +110,7 @@ anariCommitParameters(device, device);
 ### 1. Build PyNARI once
 
 PyNARI (pinned commit, see [PYNARI.md](PYNARI.md)) is built against the same
-ANARI-SDK by a helper script; it also applies one small documented upstream
-patch needed for Python 3.13:
+ANARI-SDK by a helper script:
 
 ```powershell
 .\scripts\build-pynari-windows.ps1 -Python python
@@ -185,7 +184,7 @@ Apple Silicon GPU (both opt-in via `mitsuba.variant`, with scalar fallback).
 PyNARI on macOS:
 
 ```bash
-./scripts/build-pynari-macos.sh              # clones + patches + builds pynari against the project venv (.venv)
+./scripts/build-pynari-macos.sh              # clones + builds pynari against the project venv (.venv)
 
 cmake --preset macos-clang-release \
   -DMITSUBA_ANARI_BUILD_PYNARI_TESTS=ON \

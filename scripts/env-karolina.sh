@@ -33,8 +33,8 @@ if [ ! -x "${MITSUBA_ANARI_ROOT}/.venv/bin/python" ]; then
   echo "mitsuba-anari: creating ${MITSUBA_ANARI_ROOT}/.venv (python $(python3 --version))"
   python3 -m venv "${MITSUBA_ANARI_ROOT}/.venv"
   "${MITSUBA_ANARI_ROOT}/.venv/bin/python" -m pip install --quiet --upgrade pip
-  # pybind11 is pinned to the 2.x line: the documented PyNARI patch targets
-  # 2.13's overload resolution, and PyNARI's CMake predates pybind11 3.x.
+  # pybind11 is pinned to the 2.x line: PyNARI's CMake predates
+  # pybind11 3.x.
   "${MITSUBA_ANARI_ROOT}/.venv/bin/python" -m pip install --quiet numpy pillow pytest 'pybind11<3'
 fi
 # shellcheck disable=SC1091
